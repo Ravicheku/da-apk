@@ -17,10 +17,17 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Install Android SDK 34 & Build-Tools
+        run: |
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
+          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-34" "build-tools;34.0.0"
 
-      - name: Generate Release Keystore (if not provided)
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Generate Release Keystore
         run: |
           if [ ! -f app/release.keystore ]; then
             keytool -genkeypair -v -keystore app/release.keystore \
@@ -29,11 +36,8 @@ jobs:
               -dname "CN=TIU DC, OU=Delivery, O=TIU DC, L=India, S=AP, C=IN"
           fi
 
-      - name: Initialize Gradle Wrapper & Build Signed Release APK
-        run: |
-          gradle wrapper --gradle-version 8.7
-          chmod +x gradlew
-          ./gradlew assembleRelease
+      - name: Build Signed Release APK
+        run: gradle assembleRelease --no-daemon --stacktrace
 
       - name: Upload Signed APK Artifact
         uses: actions/upload-artifact@v4
