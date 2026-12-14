@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.TIUDC" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">#20252b</item>
+        <item name="colorPrimaryDark">#20252b</item>
+        <item name="colorAccent">#f47b20</item>
+        <item name="android:statusBarColor">#20252b</item>
+    </style>
+</resources>

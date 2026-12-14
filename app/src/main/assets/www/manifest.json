@@ -1,0 +1,9 @@
+{
+  "name": "TIU DC – Delivery Boy",
+  "short_name": "TIU DC",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#20252b",
+  "theme_color": "#20252b",
+  "orientation": "portrait"
+}
